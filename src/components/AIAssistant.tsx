@@ -3,10 +3,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { 
   MessageSquare, X, Send, Sparkles, User, ShieldCheck, 
   ChevronRight, Loader2, Phone, Briefcase, Zap, Info, 
-  Key, AlertCircle, LayoutGrid, MessageCircle, ArrowRight,
+  AlertCircle, LayoutGrid, MessageCircle, ArrowRight,
   Target, Award, FileSearch
 } from 'lucide-react';
-import { GoogleGenAI } from "@google/genai";
 import { sounds } from '../utils/audio.ts';
 import { CONTACT_INFO } from '../constants.tsx';
 
@@ -14,7 +13,7 @@ interface Message {
   role: 'user' | 'model';
   text: string;
   isOffer?: boolean;
-  isAuthError?: boolean;
+  isError?: boolean;
 }
 
 const AIAssistant: React.FC = () => {
@@ -39,25 +38,11 @@ const AIAssistant: React.FC = () => {
     setIsOpen(!isOpen);
   };
 
-  const handleAuthorize = async () => {
-    try {
-      if (window.aistudio && typeof window.aistudio.openSelectKey === 'function') {
-        sounds.play('click');
-        await window.aistudio.openSelectKey();
-        setMessages(prev => [...prev, { role: 'model', text: "Strategic link authorized. Forensic intelligence core is now online." }]);
-      } else {
-        window.open('https://ai.google.dev/gemini-api/docs/billing', '_blank');
-      }
-    } catch (e) {
-      console.error("Auth Error:", e);
-    }
-  };
-
   const suggestedChips = [
     { label: "ATS Resume Audit", action: "How does your ATS Forensic Audit work?" },
     { label: "VIP Recruiting", action: "Tell me about the 'Done-For-You' VIP Recruiting." },
     { label: "Pricing Plans", action: "What are your service tiers and pricing?" },
-    { label: "Talk to Isaac", action: "I want to speak with Boluwatife Isaac Ademola directly." },
+    { label: "Talk to Isaac", action: "I want to speak with Isaac Ademola directly." },
     { label: "Success Stories", action: "Can you share some recent client results?" },
     { label: "Career Pivot", action: "How do you help with industry pivots?" }
   ];
@@ -113,35 +98,26 @@ const AIAssistant: React.FC = () => {
     setIsLoading(true);
 
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-      
-      const history = messages.filter(m => !m.isAuthError).map(m => ({
+      const history = messages.filter(m => !m.isError).map(m => ({
         role: m.role,
-        parts: [{ text: m.text }]
+        text: m.text
       }));
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-3-flash-preview',
-        contents: [...history, { role: 'user', parts: [{ text: messageText }] }],
-        config: {
-          systemInstruction: `You are Hireable Co.'s Senior AI Career Strategist, inspired by elite forensic intelligence. 
-          
-          CORE KNOWLEDGE BASE:
-          - BRAND: Hireable Co., led by Founding Architect Boluwatife Isaac Ademola.
-          - VISION: Executive Career Architecture & Placement. Branding is the bridge between identity and capital.
-          - SERVICE 1 (ATS Resumes): Forensic keyword mapping. Tiers: Kickstart ($99), Professional Pivot ($189), Executive Authority ($349).
-          - SERVICE 2 (VIP Reverse Recruiting): "Done-for-you" job search. Sourcing hidden roles.
-          - PHILOSOPHY: We engineer "Business Cases" that justify high salaries.
-
-          COMMUNICATION PROTOCOL:
-          1. Answer with forensic depth.
-          2. Use Markdown: Use **double asterisks** for emphasis and ### for section headers.
-          3. Ensure text is structured with clear paragraphs for readability.
-          4. If the user asks about human support, Isaac, or pricing, offer the handover briefing.`,
-        }
+      const response = await fetch('/api/gemini/assistant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          history,
+          message: messageText,
+        }),
       });
 
-      const modelText = response.text || "I apologize, the encrypted connection was interrupted. Let's restart the briefing.";
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data?.error || "The Intelligence Core is currently regenerating. Please try your request again in 30 seconds.");
+      }
+
+      const modelText = data.text || "I apologize, the encrypted connection was interrupted. Let's restart the briefing.";
       
       const shouldOfferHandover = /whatsapp|isaac|human|talk to|speak with|pricing|cost|pay|help|support|start|ready/i.test(modelText) || 
                                  /whatsapp|isaac|human|talk to|speak with|pricing|cost|pay|help|support|start|ready/i.test(messageText);
@@ -151,23 +127,11 @@ const AIAssistant: React.FC = () => {
         { role: 'model', text: modelText, isOffer: shouldOfferHandover }
       ]);
       sounds.play('notify');
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("AI Error:", error);
       sounds.play('error');
-      
-      const isAuthIssue = error?.message?.toLowerCase().includes('permission') || 
-                         error?.message?.toLowerCase().includes('not found') ||
-                         error?.message?.toLowerCase().includes('api_key');
-
-      if (isAuthIssue) {
-        setMessages(prev => [...prev, { 
-          role: 'model', 
-          text: "Strategic link denied. An authorized API Key from a paid project is required to access the Gemini 3 Intelligence core.",
-          isAuthError: true 
-        }]);
-      } else {
-        setMessages(prev => [...prev, { role: 'model', text: "The Intelligence Core is currently regenerating. Please try your request again in 30 seconds." }]);
-      }
+      const errorText = error instanceof Error ? error.message : "The Intelligence Core is currently regenerating. Please try your request again in 30 seconds.";
+      setMessages(prev => [...prev, { role: 'model', text: errorText, isError: true }]);
     } finally {
       setIsLoading(false);
     }
@@ -228,23 +192,11 @@ const AIAssistant: React.FC = () => {
               
               <div className={`group relative max-w-[90%] p-6 rounded-[1.8rem] text-sm md:text-base leading-loose shadow-sm whitespace-pre-wrap ${
                 m.role === 'user' ? 'bg-blue-600 text-white rounded-br-none' : 
-                m.isAuthError ? 'bg-red-50 text-red-700 border border-red-100 rounded-bl-none' :
+                m.isError ? 'bg-red-50 text-red-700 border border-red-100 rounded-bl-none' :
                 'bg-white text-slate-800 border border-slate-100 rounded-bl-none font-medium'
               }`}>
                 {renderFormattedText(m.text)}
               </div>
-              
-              {m.role === 'model' && m.isAuthError && (
-                <div className="mt-4 w-full px-2">
-                  <button 
-                    onClick={handleAuthorize}
-                    className="w-full flex items-center justify-center space-x-3 bg-slate-950 hover:bg-black text-white px-6 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all shadow-xl active:scale-95 border border-white/10"
-                  >
-                    <Key size={14} />
-                    <span>Authorize Forensic Link</span>
-                  </button>
-                </div>
-              )}
 
               {m.role === 'model' && m.isOffer && (
                 <div className="mt-4 w-full px-2 animate-in slide-in-from-left-4 duration-500">

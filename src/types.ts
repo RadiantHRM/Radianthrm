@@ -1,14 +1,4 @@
-
 import React from 'react';
-
-declare global {
-  interface Window {
-    aistudio: {
-      hasSelectedApiKey: () => Promise<boolean>;
-      openSelectKey: () => Promise<void>;
-    };
-  }
-}
 
 export interface User {
   id: string;

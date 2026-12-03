@@ -1,2 +1,12 @@
 @import "tailwindcss";
 
+@layer base {
+  ::selection {
+    background-color: #2563EB;
+    color: #FFFFFF;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}

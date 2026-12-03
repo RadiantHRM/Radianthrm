@@ -3,10 +3,9 @@ import {
   Plus, Search, Filter, Briefcase, Calendar, CheckCircle, Clock, XCircle, MoreVertical, 
   ChevronUp, ChevronDown, ArrowUpDown, HelpCircle, Trash2, X, Target, Circle, 
   PieChart as PieChartIcon, Activity, RotateCcw, Sparkles, Send, Loader2, PlayCircle, Award, Lightbulb, Zap,
-  Mic, UserCheck, FileCheck, PartyPopper, Key
+  Mic, UserCheck, FileCheck, PartyPopper, AlertCircle
 } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
-import { GoogleGenAI } from "@google/genai";
 import { JobApplication, JobStatus } from '../types.ts';
 import { sounds } from '../utils/audio.ts';
 
@@ -32,11 +31,12 @@ const Dashboard: React.FC = () => {
 
   // Market Pulse State
   const [dailyPulse, setDailyPulse] = useState<{mission: string, intel: string, score: number} | null>(null);
+  const [pulseError, setPulseError] = useState<string | null>(null);
   const [isGeneratingPulse, setIsGeneratingPulse] = useState(false);
 
   // Interview Lab States
   const [labJob, setLabJob] = useState<JobApplication | null>(null);
-  const [chatMessages, setChatMessages] = useState<{role: 'ai'|'user', text: string, isAuthError?: boolean}[]>([]);
+  const [chatMessages, setChatMessages] = useState<{role: 'ai'|'user', text: string, isError?: boolean}[]>([]);
   const [labInput, setLabInput] = useState('');
   const [labLoading, setLabLoading] = useState(false);
 
@@ -53,36 +53,23 @@ const Dashboard: React.FC = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleAuthorize = async () => {
-    try {
-      if (window.aistudio && typeof window.aistudio.openSelectKey === 'function') {
-        sounds.play('click');
-        await window.aistudio.openSelectKey();
-        setChatMessages(prev => [...prev, { role: 'ai', text: "Strategic link authorized. Intelligence core online." }]);
-      }
-    } catch (e) {
-      console.error(e);
-    }
-  };
-
   const generateDailyPulse = async () => {
     setIsGeneratingPulse(true);
+    setPulseError(null);
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-      const response = await ai.models.generateContent({
-        model: 'gemini-3-flash-preview',
-        contents: "Generate a 'Daily Career Mission' and one sentence of 'Market Intel' for a high-achieving professional. The mission should be an actionable advice for job searching. Provide in JSON format: {mission: string, intel: string, score: number}.",
-        config: { responseMimeType: "application/json" }
+      const response = await fetch('/api/gemini/daily-pulse', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
       });
-      const data = JSON.parse(response.text);
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data?.error || 'Unable to generate daily pulse.');
+      }
       setDailyPulse(data);
       sounds.play('notify');
-    } catch (e) {
-      setDailyPulse({
-        mission: "Review your top 3 applications and identify the silent friction points.",
-        intel: "Market volatility in tech is creating a high demand for 'agile specialists'.",
-        score: 85
-      });
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : 'Unable to reach strategic intelligence server.';
+      setPulseError(message);
     } finally {
       setIsGeneratingPulse(false);
     }
@@ -136,33 +123,26 @@ const Dashboard: React.FC = () => {
     setLabLoading(true);
 
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-      const response = await ai.models.generateContent({
-        model: 'gemini-3-flash-preview',
-        contents: [
-          ...chatMessages.filter(m => !m.isAuthError).map(m => ({ role: m.role === 'ai' ? 'model' : 'user', parts: [{ text: m.text }] })),
-          { role: 'user', parts: [{ text: userText }] }
-        ],
-        config: {
-          systemInstruction: `You are a tough, forensic recruiter for ${labJob?.companyName}. Your goal is to interview the user for a ${labJob?.jobTitle} role. Be critical but professional. Challenge their answers. Ask follow up questions.`,
-        }
+      const response = await fetch('/api/gemini/interview-lab', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          companyName: labJob?.companyName,
+          jobTitle: labJob?.jobTitle,
+          history: chatMessages.filter(m => !m.isError),
+          message: userText,
+        }),
       });
-      setChatMessages(prev => [...prev, { role: 'ai', text: response.text || "Connection lost. Please re-state." }]);
-      sounds.play('notify');
-    } catch (e: any) {
-      sounds.play('error');
-      const isAuthIssue = e?.message?.toLowerCase().includes('permission') || 
-                         e?.message?.toLowerCase().includes('not found');
-      
-      if (isAuthIssue) {
-        setChatMessages(prev => [...prev, { 
-          role: 'ai', 
-          text: "Strategic link denied. Authorization from an elite API Key project is required for high-stakes interview simulations.",
-          isAuthError: true
-        }]);
-      } else {
-        setChatMessages(prev => [...prev, { role: 'ai', text: "Strategic uplink failed. Try again." }]);
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data?.error || 'Strategic uplink failed. Try again.');
       }
+      setChatMessages(prev => [...prev, { role: 'ai', text: data.text || "Connection lost. Please re-state." }]);
+      sounds.play('notify');
+    } catch (e: unknown) {
+      sounds.play('error');
+      const errorMessage = e instanceof Error ? e.message : "Strategic uplink failed. Try again.";
+      setChatMessages(prev => [...prev, { role: 'ai', text: errorMessage, isError: true }]);
     } finally {
       setLabLoading(false);
     }
@@ -205,6 +185,20 @@ const Dashboard: React.FC = () => {
                       <div className="flex items-center justify-center md:justify-start space-x-4 text-slate-500 font-black italic text-xl">
                          <Loader2 className="animate-spin" size={24} />
                          <span>Generating daily mission...</span>
+                      </div>
+                    ) : pulseError ? (
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-center md:justify-start space-x-3 text-red-400 font-bold text-base md:text-lg">
+                          <AlertCircle size={22} className="flex-shrink-0" />
+                          <span>{pulseError}</span>
+                        </div>
+                        <button
+                          onClick={() => { sounds.play('click'); generateDailyPulse(); }}
+                          className="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all"
+                        >
+                          <RotateCcw size={14} />
+                          <span>Retry Pulse</span>
+                        </button>
                       </div>
                     ) : (
                       <>
@@ -389,20 +383,11 @@ const Dashboard: React.FC = () => {
                          <div key={i} className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}>
                             <div className={`max-w-[80%] p-6 md:p-8 rounded-[2rem] text-base md:text-lg leading-relaxed shadow-2xl ${
                               m.role === 'user' ? 'bg-blue-600 text-white rounded-br-none' : 
-                              m.isAuthError ? 'bg-red-50 text-red-700 border border-red-100 rounded-bl-none' :
+                              m.isError ? 'bg-red-50 text-red-700 border border-red-100 rounded-bl-none' :
                               'bg-white/5 text-slate-300 border border-white/10 rounded-bl-none font-medium'
                             }`}>
                                {m.text}
                             </div>
-                            {m.role === 'ai' && m.isAuthError && (
-                              <button 
-                                onClick={handleAuthorize}
-                                className="mt-4 flex items-center space-x-3 bg-blue-600 text-white px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl active:scale-95"
-                              >
-                                <Key size={14} />
-                                <span>Authorize Lab Access</span>
-                              </button>
-                            )}
                          </div>
                        ))}
                        {labLoading && <div className="flex items-center space-x-4 text-blue-400 animate-pulse font-black text-xs uppercase tracking-[0.3em] ml-6"><Loader2 className="animate-spin" size={18}/><span>Intelligence Protocol analyzing response...</span></div>}

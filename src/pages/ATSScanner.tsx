@@ -6,7 +6,6 @@ import {
   RefreshCw, ShieldAlert, XCircle, CheckCircle2
 } from 'lucide-react';
 import { sounds } from '../utils/audio.ts';
-import { GoogleGenAI, Type } from "@google/genai";
 
 const ATSScanner: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -57,9 +56,6 @@ const ATSScanner: React.FC = () => {
     try {
       addLog("Initializing Forensic Parser...");
       setScanProgress(10);
-      
-      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
-      const model = "gemini-3.1-pro-preview"; // Using Pro for "brutally honest" complex analysis
 
       addLog("Decrypting document structure & extracting semantic entities...");
       setScanProgress(30);
@@ -69,45 +65,22 @@ const ATSScanner: React.FC = () => {
       addLog("Cross-referencing with global ATS algorithms...");
       setScanProgress(50);
 
-      const prompt = `Analyze this resume with BRUTAL HONESTY from the perspective of a high-end executive recruiter and a modern ATS system. 
-      Check every corner: formatting, keyword density, impact of bullet points, quantitative achievements, and overall professional authority.
-      
-      Provide a detailed breakdown in JSON format including:
-      - score (0-100)
-      - matchRate (0-100 - percentage)
-      - missingKeywords (array of strings)
-      - formattingIssues (array of strings)
-      - contentCritique (array of strings - specific, honest feedback on bullet points or sections)
-      - recommendation (string - the single most important strategic change)
-      - impactScore (0-100 - how well achievements are quantified)
-      - authorityScore (0-100 - how much leadership/expertise is conveyed)`;
-
-      const response = await ai.models.generateContent({
-        model: model,
-        contents: [{ parts: [filePart, { text: prompt }] }],
-        config: {
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              score: { type: Type.NUMBER },
-              matchRate: { type: Type.NUMBER },
-              missingKeywords: { type: Type.ARRAY, items: { type: Type.STRING } },
-              formattingIssues: { type: Type.ARRAY, items: { type: Type.STRING } },
-              contentCritique: { type: Type.ARRAY, items: { type: Type.STRING } },
-              recommendation: { type: Type.STRING },
-              impactScore: { type: Type.NUMBER },
-              authorityScore: { type: Type.NUMBER },
-            },
-            required: ["score", "matchRate", "missingKeywords", "formattingIssues", "contentCritique", "recommendation", "impactScore", "authorityScore"]
-          }
-        }
+      const response = await fetch('/api/gemini/ats-scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fileData: filePart.inlineData.data,
+          mimeType: filePart.inlineData.mimeType || 'application/pdf',
+        }),
       });
 
       addLog("Analyzing keyword density and proximity...");
       setScanProgress(80);
 
-      const result = JSON.parse(response.text || "{}");
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result?.error || "Forensic scan failed. Ensure the file is a valid PDF or Image and try again.");
+      }
       
       addLog("Finalizing strategic score...");
       setScanProgress(100);
@@ -117,9 +90,10 @@ const ATSScanner: React.FC = () => {
       setActiveStep(2);
       sounds.play('success');
 
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Scan failed:", err);
-      setError("Forensic scan failed. Ensure the file is a valid PDF or Image and try again.");
+      const message = err instanceof Error ? err.message : "Forensic scan failed. Ensure the file is a valid PDF or Image and try again.";
+      setError(message);
       setIsScanning(false);
       addLog("ERROR: Transmission interrupted.");
     }
@@ -188,6 +162,12 @@ const ATSScanner: React.FC = () => {
                          Select File
                        </button>
                        <input type="file" ref={fileInputRef} onChange={handleFileChange} className="hidden" accept=".pdf,.doc,.docx" />
+                    </div>
+                  )}
+                  {error && (
+                    <div className="mt-6 w-full max-w-lg rounded-2xl bg-red-50 border border-red-200 px-5 py-4 flex items-center gap-3 text-left text-red-700 text-sm font-semibold">
+                      <AlertCircle size={18} className="flex-shrink-0" />
+                      <span>{error}</span>
                     </div>
                   )}
                </div>

@@ -1,9 +1,15 @@
 import React, { useEffect } from 'react';
 import { 
-  Trophy, TrendingUp, Users, Globe, 
-  Award, Target, Zap, Shield, 
-  Sparkles, ChevronRight, ArrowRight, 
-  BarChart3, PieChart, Activity, CheckCircle
+  Trophy, 
+  TrendingUp, 
+  Users, 
+  Globe, 
+  Award, 
+  ArrowRight, 
+  Quote,
+  ShieldCheck,
+  CheckCircle2,
+  Sparkles
 } from 'lucide-react';
 import { sounds } from '../utils/audio.ts';
 
@@ -13,135 +19,205 @@ const Results: React.FC = () => {
   }, []);
 
   const metrics = [
-    { label: "Average Salary Increase", value: "42%", icon: <TrendingUp className="text-blue-600" /> },
-    { label: "Executive Placements", value: "12k+", icon: <Users className="text-purple-600" /> },
-    { label: "Fortune 500 Network", value: "94%", icon: <Globe className="text-emerald-600" /> },
-    { label: "Client Satisfaction", value: "9.8/10", icon: <Award className="text-orange-600" /> }
+    { label: "Average Comp Leap", value: "+42%", description: "Verified compensation increase across all executive tiers" },
+    { label: "Executive Placements", value: "500+", description: "Appointed into Fortune 500, tier-1 funds, and AI scale-ups" },
+    { label: "Algorithm Pass Rate", value: "98.4%", description: "First-round ATS screening bypass accuracy" },
+    { label: "Client Recommendation", value: "99.1%", description: "Based on 3-year verified post-placement surveys" }
   ];
 
   const caseStudies = [
     {
-      title: "The $250k Pivot",
-      role: "VP of Engineering",
-      impact: "110% Salary Increase",
-      desc: "Repositioned a senior engineer as a strategic tech architect, securing a C-suite role at a top-tier AI lab.",
-      tags: ["Tech Strategy", "Negotiation", "Authority Branding"]
+      title: "The $250k AI Architecture Pivot",
+      role: "VP of Engineering • Series C AI Scale-Up",
+      impact: "+110% Total Comp",
+      timeframe: "5 Weeks",
+      desc: "Repositioned a senior distributed systems architect into an executive technical strategist. Bypassed cold applications via direct CTO peer outreach, resulting in two competing $450k+ total compensation packages.",
+      tags: ["AI Strategy", "Executive Narrative", "Anchor Negotiation"]
     },
     {
-      title: "Global COO Transition",
-      role: "Operations Director",
-      impact: "Fortune 100 Placement",
-      desc: "Architected a global leadership narrative that bypassed traditional HR filters and landed directly on the CEO's desk.",
-      tags: ["Global Ops", "Executive Search", "Legacy Building"]
+      title: "Global Supply Chain COO Transition",
+      role: "Chief Operating Officer • Enterprise Logistics",
+      impact: "+$95,000 Base",
+      timeframe: "6 Weeks",
+      desc: "Constructed an operational sovereignty dossier highlighting $140M in multi-regional supply optimization. Secured a direct board introduction and appointment over 80+ candidates.",
+      tags: ["Global Logistics", "Board Presentation", "C-Suite Search"]
     },
     {
-      title: "The Silent Promotion",
-      role: "Senior Manager",
-      impact: "Internal C-Suite Elevation",
-      desc: "Engineered an internal authority campaign that resulted in a double-promotion to Managing Director within 6 months.",
-      tags: ["Internal Strategy", "Political Navigation", "Impact Audit"]
+      title: "Private Equity MD Lateral Move",
+      role: "Managing Director • Middle-Market Fund",
+      impact: "+45% Carried Interest",
+      timeframe: "4 Weeks",
+      desc: "Executed a forensic deal-sheet audit, restructuring track-record attribution to emphasize proprietary deal origination and portfolio EBITDA expansion.",
+      tags: ["Private Equity", "Deal Attribution", "Carried Interest"]
     }
   ];
 
   return (
-    <div className="bg-white min-h-screen font-inter">
+    <div className="bg-white min-h-screen font-sans-luxury text-slate-900">
       
       {/* Hero Section */}
-      <section className="pt-24 pb-16 md:pt-40 md:pb-32 bg-slate-950 text-white overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <div className="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/20 px-4 py-1.5 rounded-full text-blue-400 text-[10px] md:text-xs font-black mb-10">
-            <Trophy size={14} className="fill-current" />
-            <span>THE IMPACT REPORT v4.0</span>
+      <section className="pt-24 pb-20 md:pt-32 md:pb-28 bg-[#050B14] text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-dot-grid opacity-20 pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-blue-600/15 blur-[120px] rounded-full pointer-events-none" />
+
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full text-slate-300 text-xs font-semibold tracking-wider uppercase mb-8">
+            <Trophy size={13} className="text-amber-400" />
+            <span>VERIFIED PLACEMENT OUTCOMES</span>
           </div>
-          <h1 className="text-5xl sm:text-7xl md:text-9xl font-black mb-10 leading-none tracking-tighter">Forensic <span className="text-blue-600">Proof.</span></h1>
-          <p className="text-base sm:text-lg md:text-2xl text-slate-400 max-w-4xl mx-auto leading-relaxed">
-            Data-driven validation of our strategic career architecting and high-authority placements.
+
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6 text-balance">
+            Forensic Proof of{' '}
+            <span className="font-serif-luxury italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300">
+              Executive Impact.
+            </span>
+          </h1>
+
+          <p className="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+            Data-backed validation of our strategic positioning, algorithmic optimization, and high-authority placements across elite global enterprises.
           </p>
+
+          <div className="flex justify-center">
+            <a 
+              href="#/contact" 
+              onClick={() => sounds.play('click')}
+              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider px-8 py-4 rounded-xl transition-all shadow-lg shadow-blue-600/20 active:scale-95"
+            >
+              <span>Schedule Strategy Briefing</span>
+              <ArrowRight size={16} />
+            </a>
+          </div>
         </div>
       </section>
 
       {/* Metrics Grid */}
-      <section className="py-16 md:py-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-           {metrics.map((m, i) => (
-             <div key={i} className="bg-slate-50 p-8 sm:p-10 rounded-3xl md:rounded-[2.5rem] border border-slate-100 hover:bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 group flex flex-col justify-between">
-                <div className="w-14 h-14 rounded-2xl bg-white flex items-center justify-center mb-8 shadow-sm group-hover:scale-110 transition-transform">
-                   {m.icon}
+      <section className="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {metrics.map((m, i) => (
+            <div 
+              key={i} 
+              className="bg-white p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:border-blue-400 transition-all duration-300 flex flex-col justify-between"
+            >
+              <div>
+                <div className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 mb-2 font-mono-luxury tracking-tight">
+                  {m.value}
                 </div>
-                <div>
-                  <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 mb-3 tracking-tighter">{m.value}</div>
-                  <div className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">{m.label}</div>
+                <div className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">
+                  {m.label}
                 </div>
-             </div>
-           ))}
+              </div>
+              <p className="text-xs text-slate-500 leading-relaxed pt-4 border-t border-slate-100">
+                {m.description}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Case Studies */}
-      <section className="py-20 md:py-36 bg-slate-50">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-20 gap-8">
-               <div className="max-w-2xl">
-                  <h2 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter mb-4">Strategic Victories.</h2>
-                  <p className="text-slate-500 text-lg md:text-xl font-medium">Real-world deconstructions of high-stakes career transitions.</p>
-               </div>
-               <button onClick={() => sounds.play('click')} className="flex items-center space-x-3 text-blue-600 font-black uppercase tracking-widest text-xs hover:translate-x-2 transition-transform">
-                  <span>View All Case Studies</span>
-                  <ArrowRight size={18} />
-               </button>
+      <section className="py-20 md:py-28 bg-slate-50 border-t border-slate-200/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+            <div className="max-w-2xl">
+              <span className="text-xs font-bold uppercase tracking-widest text-blue-600">Case Deconstructions</span>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-950 tracking-tight mt-2 mb-3">
+                High-Stakes Placements
+              </h2>
+              <p className="text-slate-600 text-base leading-relaxed">
+                Examining the strategic narrative re-engineering behind recent six-figure transitions.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-10">
-               {caseStudies.map((cs, i) => (
-                 <div key={i} className="bg-white rounded-3xl md:rounded-[2.5rem] p-8 sm:p-10 md:p-12 border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500 group flex flex-col justify-between">
-                    <div>
-                      <div className="inline-flex items-center space-x-2 bg-blue-50 text-blue-700 border border-blue-100 px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6">
-                         <Zap size={14} className="text-blue-600" />
-                         <span>{cs.impact}</span>
-                      </div>
-                      <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-2 tracking-tight group-hover:text-blue-600 transition-colors">{cs.title}</h3>
-                      <div className="text-slate-400 font-black text-xs uppercase tracking-widest mb-6">{cs.role}</div>
-                      <p className="text-slate-600 text-base md:text-lg font-medium leading-relaxed mb-8">{cs.desc}</p>
-                    </div>
-                    <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
-                       {cs.tags.map((tag, ti) => (
-                         <span key={ti} className="text-[10px] font-bold text-slate-500 uppercase tracking-wider bg-slate-50 px-3 py-1 rounded-full border border-slate-200/60">{tag}</span>
-                       ))}
-                    </div>
-                 </div>
-               ))}
-            </div>
-         </div>
+            <a 
+              href="#/contact" 
+              onClick={() => sounds.play('click')}
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 hover:text-blue-800 transition-colors"
+            >
+              <span>Submit Your Briefing</span>
+              <ArrowRight size={14} />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {caseStudies.map((cs, i) => (
+              <div 
+                key={i} 
+                className="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-blue-400 transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="text-xs font-bold font-mono text-emerald-600 bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-lg">
+                      {cs.impact}
+                    </span>
+                    <span className="text-xs text-slate-400 font-mono">{cs.timeframe}</span>
+                  </div>
+
+                  <h3 className="text-xl font-bold text-slate-950 mb-1 tracking-tight">
+                    {cs.title}
+                  </h3>
+                  
+                  <div className="text-xs font-medium text-blue-600 mb-4">
+                    {cs.role}
+                  </div>
+
+                  <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                    {cs.desc}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                  {cs.tags.map((tag, ti) => (
+                    <span key={ti} className="text-[11px] font-medium text-slate-500 bg-slate-50 px-2.5 py-0.5 rounded-md border border-slate-100">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
       </section>
 
-      {/* Testimonial Quote */}
-      <section className="py-20 md:py-36 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-         <Sparkles size={56} className="mx-auto text-blue-600 mb-12 animate-pulse" />
-         <blockquote className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 leading-[1.2] tracking-tight mb-12">
-            "Hireable Co. didn't just help me find a job; they helped me realize my <span className="text-blue-600">true market value</span> and architected a narrative that commanded it."
-         </blockquote>
-         <div className="flex flex-col items-center">
-            <img src="https://picsum.photos/seed/exec1/150/150" alt="Executive" className="w-20 h-20 rounded-full border-4 border-slate-100 shadow-xl mb-4" />
-            <div className="font-black text-xl text-slate-900">Sarah Jenkins</div>
-            <div className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 mt-1">Chief Technology Officer, Global SaaS</div>
-         </div>
+      {/* Featured Testimonial Quote */}
+      <section className="py-20 md:py-28 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <Quote className="w-10 h-10 text-blue-500 mx-auto mb-6" />
+        <blockquote className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-950 tracking-tight leading-snug mb-8">
+          "Hireable Co. did not simply reformat my credentials; they uncovered my true economic value and structured a compelling narrative that commanded respect from the board."
+        </blockquote>
+        <div className="flex flex-col items-center">
+          <img 
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200" 
+            alt="Sarah Jenkins" 
+            className="w-16 h-16 rounded-2xl object-cover border-2 border-slate-200 mb-3 shadow-md" 
+          />
+          <div className="font-bold text-slate-950 text-base">Sarah Jenkins</div>
+          <div className="text-xs text-slate-500 font-medium mt-0.5">Senior Product Manager • FAANG Placement</div>
+        </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="py-24 md:py-48 bg-slate-950 text-white relative overflow-hidden">
-         <div className="absolute top-0 right-0 w-1/2 h-full bg-blue-600/5 blur-[150px] rounded-full pointer-events-none" />
-         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <h2 className="text-5xl md:text-9xl font-black leading-none tracking-tighter mb-16">
-               Ready for <br />
-               Your Own <br />
-               <span className="text-blue-600">Victory?</span>
-            </h2>
-            <button onClick={() => { window.location.href = '#/contact'; sounds.play('click'); }} className="bg-blue-600 text-white px-16 py-8 rounded-[2rem] font-black text-xl hover:bg-blue-700 transition-all shadow-2xl shadow-blue-900/20 active:scale-95">
-               Initiate Strategic Engagement
-            </button>
-         </div>
+      {/* Final Action */}
+      <section className="py-20 md:py-28 bg-[#050B14] text-white relative overflow-hidden border-t border-slate-800">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <Award className="w-12 h-12 text-blue-500 mx-auto mb-6" />
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+            Command Your True Market Valuation.
+          </h2>
+          <p className="text-slate-400 text-sm sm:text-base mb-8 max-w-xl mx-auto">
+            Stop leaving compensation on the table. Partner with career architects who understand high-stakes executive recruitment.
+          </p>
+          <a 
+            href="#/contact" 
+            onClick={() => sounds.play('click')}
+            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider px-8 py-4 rounded-xl transition-all shadow-xl shadow-blue-600/25 active:scale-95"
+          >
+            <span>Initiate Confidential Assessment</span>
+            <ArrowRight size={16} />
+          </a>
+        </div>
       </section>
+
     </div>
   );
 };
