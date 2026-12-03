@@ -14,7 +14,6 @@ import About from './pages/About.tsx';
 import Policy from './pages/Policy.tsx';
 import Portfolio from './pages/Portfolio.tsx';
 import Support from './pages/Support.tsx'; // Import Support Page
-import About from './pages/About.tsx';
 import { User } from './types.ts';
 
 const App: React.FC = () => {

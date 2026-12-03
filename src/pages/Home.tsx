@@ -21,10 +21,60 @@ import { sounds } from '../utils/audio';
 import { COMPANY_DATA } from '../components/CompanyLogos';
 
 const HERO_CHIPS = [
-  { label: 'ATS-Engineered', icon: Sparkles, dotClass: 'bg-sky-400 text-slate-950', pos: 'md:top-[22%] md:left-[5%] lg:left-[10%]' },
-  { label: 'Strategic Brand', icon: Target, dotClass: 'bg-blue-500 text-white', pos: 'md:top-[20%] md:right-[5%] lg:right-[10%]' },
-  { label: 'Reverse Recruiting', icon: Briefcase, dotClass: 'bg-indigo-400 text-slate-950', pos: 'md:bottom-[22%] md:left-[4%] lg:left-[9%]' },
-  { label: 'Offer Leverage', icon: Award, dotClass: 'bg-cyan-400 text-slate-950', pos: 'md:bottom-[24%] md:right-[4%] lg:right-[9%]' }
+  {
+    label: 'ATS-Engineered',
+    icon: Sparkles,
+    dotClass: 'bg-sky-400 text-slate-950',
+    pos: 'top-[2%] left-[10%] md:left-[18%]',
+    mobileOffset: '-translate-x-1',
+    duration: 2.8,
+    delay: 0
+  },
+  {
+    label: 'Strategic Brand',
+    icon: Target,
+    dotClass: 'bg-blue-500 text-white',
+    pos: 'top-[9%] right-[8%] md:right-[16%]',
+    mobileOffset: 'translate-y-3 translate-x-1',
+    duration: 3.1,
+    delay: 0.35
+  },
+  {
+    label: 'Reverse Recruiting',
+    icon: Briefcase,
+    dotClass: 'bg-indigo-400 text-slate-950',
+    pos: 'top-[54%] left-[2%] lg:left-[4%]',
+    mobileOffset: 'translate-x-2',
+    duration: 3.3,
+    delay: 0.7
+  },
+  {
+    label: 'LinkedIn Authority',
+    icon: TrendingUp,
+    dotClass: 'bg-emerald-400 text-slate-950',
+    pos: 'top-[44%] right-[2%] lg:right-[4%]',
+    mobileOffset: 'translate-y-3 -translate-x-1',
+    duration: 2.9,
+    delay: 0.5
+  },
+  {
+    label: 'Executive Bio',
+    icon: ShieldCheck,
+    dotClass: 'bg-blue-400 text-slate-950',
+    pos: 'bottom-[3%] left-[10%] md:left-[16%]',
+    mobileOffset: '-translate-x-1',
+    duration: 3.2,
+    delay: 0.2
+  },
+  {
+    label: 'Offer Leverage',
+    icon: Award,
+    dotClass: 'bg-cyan-400 text-slate-950',
+    pos: 'bottom-[10%] right-[10%] md:right-[17%]',
+    mobileOffset: 'translate-y-3 translate-x-2',
+    duration: 3.0,
+    delay: 0.85
+  }
 ];
 
 const SHOWCASE_PILLS = [
@@ -104,7 +154,7 @@ const Home: React.FC = () => {
   return (
     <div className="overflow-hidden bg-white">
       {/* Band 1: Niche-Aligned Full-Bleed Executive Career Hero */}
-      <section className="relative bg-[#040D1B] text-white overflow-hidden py-20 sm:py-28 md:py-36">
+      <section className="relative bg-[#040D1B] text-white overflow-hidden py-16 sm:py-24 md:py-28">
         {/* Full-Bleed Executive Tailored Suit & Corporate Staircase Backdrop */}
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none select-none">
           <img
@@ -115,90 +165,113 @@ const Home: React.FC = () => {
           {/* Subtle Navy Grading + Seamless Transition into Band 2 */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#040D1B]/35 via-[#040D1B]/25 to-[#040D1B]" />
           {/* Localized Center Radial Cushion for Crisp Typography Contrast */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_54%_54%_at_50%_58%,rgba(4,13,27,0.78)_0%,rgba(4,13,27,0.42)_58%,transparent_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_54%_54%_at_50%_54%,rgba(4,13,27,0.78)_0%,rgba(4,13,27,0.42)_58%,transparent_100%)]" />
         </div>
 
-        {/* Floating Translucent Capability Badges (Desktop) */}
-        <div aria-hidden="true" className="hidden md:block">
-          {HERO_CHIPS.map((chip) => {
-            const Icon = chip.icon;
-            return (
-              <div
-                key={chip.label}
-                className={`absolute ${chip.pos} z-20 inline-flex items-center gap-2 rounded-full bg-[#071933]/85 backdrop-blur-md border border-white/20 px-3.5 py-1.5 shadow-xl shadow-black/30`}
-              >
-                <span className={`w-5 h-5 rounded-full flex items-center justify-center ${chip.dotClass}`}>
-                  <Icon size={11} strokeWidth={2.5} />
-                </span>
-                <span className="text-xs font-semibold tracking-tight text-slate-100 whitespace-nowrap">
-                  {chip.label}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Hero Typography & Dual Pill CTAs */}
-        <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#071933]/80 backdrop-blur-sm border border-blue-400/35 px-3.5 py-1 text-[11px] font-mono-luxury uppercase tracking-[0.2em] text-blue-300 mb-6 shadow-md">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-            <span>Global Career Architects</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.06] text-white text-balance mb-6 drop-shadow-[0_4px_24px_rgba(4,13,27,0.9)]">
-            Forensic clarity. Real strategy. <br className="hidden sm:block" />
-            <span className="text-blue-400">Career dominance.</span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-200 max-w-xl mx-auto leading-relaxed font-normal mb-9 drop-shadow-[0_2px_12px_rgba(4,13,27,0.95)]">
-            We help professionals and executives bypass algorithmic filters, re-engineer their narrative, and command market-leading offers.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="#/resume-services"
-              onClick={() => sounds.play('click')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-3.5 text-sm font-bold tracking-wide transition-all active:scale-95"
-            >
-              <span>Explore Services</span>
-            </a>
-            <a
-              href="#/contact"
-              onClick={() => sounds.play('click')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 hover:bg-blue-500 text-white px-8 py-3.5 text-sm font-bold tracking-wide shadow-lg shadow-blue-600/30 transition-all active:scale-95"
-            >
-              <span>Book Strategy Call</span>
-              <ArrowUpRight size={16} />
-            </a>
-          </div>
-
-          <div className="mt-6">
-            <a
-              href="#/scanner"
-              onClick={() => sounds.play('click')}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300/90 hover:text-blue-200 transition-colors"
-            >
-              <span>Or run a free ATS Resume Audit</span>
-              <ChevronRight size={14} />
-            </a>
-          </div>
-
-          {/* Compact Capability Row on Mobile Only */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 md:hidden">
+        {/* Bounded Stage so Scattered Badges Frame Text Across Split-Pane & Desktop Viewports */}
+        <div className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6">
+          {/* Scattered Bouncing Capability Badges (Tablet & Desktop >= 640px) */}
+          <div aria-hidden="true" className="hidden sm:block">
             {HERO_CHIPS.map((chip) => {
               const Icon = chip.icon;
               return (
-                <span
+                <motion.div
                   key={chip.label}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#071933]/90 border border-white/15 px-3 py-1 text-[11px] font-medium text-slate-200"
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{
+                    duration: chip.duration,
+                    delay: chip.delay,
+                    repeat: Infinity,
+                    repeatType: 'loop',
+                    ease: 'easeInOut'
+                  }}
+                  whileHover={{ scale: 1.07 }}
+                  style={{ willChange: 'transform' }}
+                  className={`absolute ${chip.pos} z-20 inline-flex items-center gap-2 rounded-full bg-[#071933]/85 backdrop-blur-md border border-white/20 px-3.5 py-1.5 shadow-xl shadow-black/35 cursor-default`}
                 >
-                  <span className={`w-4 h-4 rounded-full flex items-center justify-center ${chip.dotClass}`}>
-                    <Icon size={9} strokeWidth={2.5} />
+                  <span className={`w-5 h-5 rounded-full flex items-center justify-center ${chip.dotClass}`}>
+                    <Icon size={11} strokeWidth={2.5} />
                   </span>
-                  {chip.label}
-                </span>
+                  <span className="text-xs font-semibold tracking-tight text-slate-100 whitespace-nowrap">
+                    {chip.label}
+                  </span>
+                </motion.div>
               );
             })}
+          </div>
+
+          {/* Hero Typography & Dual Pill CTAs */}
+          <div className="relative z-20 max-w-3xl mx-auto text-center py-6 sm:py-20 md:py-24">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#071933]/80 backdrop-blur-sm border border-blue-400/35 px-3.5 py-1 text-[11px] font-mono-luxury uppercase tracking-[0.2em] text-blue-300 mb-6 shadow-md">
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+              <span>Global Career Architects</span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.06] text-white text-balance mb-6 drop-shadow-[0_4px_24px_rgba(4,13,27,0.9)]">
+              Forensic clarity. Real strategy. <br className="hidden sm:block" />
+              <span className="text-blue-400">Career dominance.</span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-200 max-w-md mx-auto leading-relaxed font-normal mb-9 drop-shadow-[0_2px_12px_rgba(4,13,27,0.95)]">
+              We help professionals and executives bypass algorithmic filters, re-engineer their narrative, and command market-leading offers.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href="#/resume-services"
+                onClick={() => sounds.play('click')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-3.5 text-sm font-bold tracking-wide transition-all active:scale-95"
+              >
+                <span>Explore Services</span>
+              </a>
+              <a
+                href="#/contact"
+                onClick={() => sounds.play('click')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 hover:bg-blue-500 text-white px-8 py-3.5 text-sm font-bold tracking-wide shadow-lg shadow-blue-600/30 transition-all active:scale-95"
+              >
+                <span>Book Strategy Call</span>
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
+
+            <div className="mt-6">
+              <a
+                href="#/scanner"
+                onClick={() => sounds.play('click')}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300/90 hover:text-blue-200 transition-colors"
+              >
+                <span>Or run a free ATS Resume Audit</span>
+                <ChevronRight size={14} />
+              </a>
+            </div>
+
+            {/* Staggered Bouncing Capability Grid on Small Mobile (< 640px) */}
+            <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-4 max-w-xs mx-auto sm:hidden">
+              {HERO_CHIPS.map((chip) => {
+                const Icon = chip.icon;
+                return (
+                  <div key={chip.label} className={`flex justify-center ${chip.mobileOffset}`}>
+                    <motion.span
+                      animate={{ y: [0, -5, 0] }}
+                      transition={{
+                        duration: chip.duration,
+                        delay: chip.delay,
+                        repeat: Infinity,
+                        repeatType: 'loop',
+                        ease: 'easeInOut'
+                      }}
+                      style={{ willChange: 'transform' }}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#071933]/90 border border-white/15 px-3 py-1.5 text-[11px] font-medium text-slate-200 shadow-md"
+                    >
+                      <span className={`w-4 h-4 rounded-full flex items-center justify-center ${chip.dotClass}`}>
+                        <Icon size={9} strokeWidth={2.5} />
+                      </span>
+                      <span className="whitespace-nowrap">{chip.label}</span>
+                    </motion.span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

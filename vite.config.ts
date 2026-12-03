@@ -12,7 +12,6 @@ export default defineConfig(({ mode }) => {
       server: {
         port: 3000,
         host: '0.0.0.0',
-        strictPort: true, // Fail if port is in use, common in CI/CD
       },
 
       plugins: [react(), tailwindcss()],
@@ -53,7 +52,15 @@ export default defineConfig(({ mode }) => {
 
       // Improve dependency pre-bundling for faster development starts
       optimizeDeps: {
-        include: ['react', 'react-dom', 'lucide-react', 'motion'],
+        include: [
+          'react',
+          'react-dom',
+          'react-dom/client',
+          'lucide-react',
+          'framer-motion',
+          'motion',
+          'recharts'
+        ],
       },
     };
 });
